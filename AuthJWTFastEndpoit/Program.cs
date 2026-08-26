@@ -12,7 +12,7 @@ builder.Services.AddAuthentication(SecurityConstants.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.Authority = $"https://cognito-idp.{SecurityConstants.AwsRegion}.amazonaws.com/{SecurityConstants.UserPoolId}";
-        options.Audience = SecurityConstants.ClientId;
+        //options.Audience = SecurityConstants.ClientId;
 
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -21,8 +21,8 @@ builder.Services.AddAuthentication(SecurityConstants.AuthenticationScheme)
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
 
-            ValidateAudience = true,
-            ValidAudience = SecurityConstants.ClientId,
+            ValidateAudience = false,//ValidateAudience = true,
+            //ValidAudience = SecurityConstants.ClientId,
         };
     });
 
